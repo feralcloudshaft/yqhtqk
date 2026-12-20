@@ -1,0 +1,88 @@
+/* 📡 Signals → https://194-242-56-10.sslip.io/m/gh */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--surface-hi);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.left { flex: 0 0 auto; }
+
+.wordmarkBtn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border-radius: 4px;
+}
+
+.wordmarkBtn:hover .name { color: var(--flow); }
+.wordmarkBtn:focus-visible { outline: 2px solid var(--flow); outline-offset: 2px; }
+
+.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.tagline {
+  font-size: 0.84rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.02em;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--rule);
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.modeActive {
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid transparent;
+}
+
+.modeInactive {
+  background: transparent;
+  color: var(--ink-dim);
+  border: 1px solid var(--rule);
+}
+
+.modeInactive:hover {
+  background: var(--plum-dim);
+  color: var(--ink);
+}
+
+.right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+  }
+  .tagline { display: none; }
+  .nav { order: 3; width: 100%; justify-content: flex-start; }
+}

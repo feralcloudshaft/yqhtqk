@@ -1,0 +1,32 @@
+{
+  "name": "otter-solver",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --experimental-strip-types test/properties.ts && node --experimental-strip-types test/execution.ts && node --experimental-strip-types test/discrete-research.ts && node --experimental-strip-types test/lot-candidate.ts && node --experimental-strip-types test/representation-research.ts && node --experimental-strip-types test/cost-grid-research.ts && node --experimental-strip-types test/transfer-research.ts && node --experimental-strip-types test/rewards.ts && node --experimental-strip-types test/reward-composition-research.ts && node --experimental-strip-types test/redistribution-research.ts && node --experimental-strip-types test/settlement-check.ts && node --experimental-strip-types --test test/receipt.ts && node --experimental-strip-types --test test/ledger.ts",
+    "test:execution": "node --experimental-strip-types test/execution.ts",
+    "test:discrete": "node --experimental-strip-types test/discrete-research.ts",
+    "research:discrete": "node --experimental-strip-types research/discrete-cli.ts",
+    "test:lots": "node --experimental-strip-types test/lot-candidate.ts",
+    "research:lots": "node --experimental-strip-types research/lot-cli.ts",
+    "test:representation": "node --experimental-strip-types test/representation-research.ts",
+    "research:representation": "node --experimental-strip-types research/representation-cli.ts",
+    "test:cost-grid": "node --experimental-strip-types test/cost-grid-research.ts",
+    "research:cost-grid": "node --experimental-strip-types research/cost-grid-cli.ts",
+    "test:transfers": "node --experimental-strip-types test/transfer-research.ts",
+    "research:transfers": "node --experimental-strip-types research/transfer-cli.ts",
+    "test:rewards": "node --experimental-strip-types test/rewards.ts",
+    "mutation": "node --experimental-strip-types test/mutation.ts",
+    "bench": "node --experimental-strip-types test/bench.ts",
+    "vectors": "node --experimental-strip-types src/cli.ts ../fixtures/vectors",
+    "demo": "node --experimental-strip-types src/demo-cli.ts ../fixtures/demo-batch.json",
+    "exact": "node --experimental-strip-types test/exact.ts",
+    "test:reward-composition": "node --experimental-strip-types test/reward-composition-research.ts",
+    "research:reward-composition": "node --experimental-strip-types research/reward-composition-cli.ts",
+    "test:redistribution": "node --experimental-strip-types test/redistribution-research.ts",
+    "research:redistribution": "node --experimental-strip-types research/redistribution-cli.ts",
+    "test:settlement-check": "node --experimental-strip-types test/settlement-check.ts",
+    "receipt": "node --experimental-strip-types src/receipt-cli.ts ../fixtures/demo-batch.json ../fixtures/receipt.json",
+    "ledger": "node --experimental-strip-types src/ledger-cli.ts ../fixtures/canonicality-ledger.json"
+  }
+}

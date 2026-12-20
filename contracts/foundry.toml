@@ -1,0 +1,51 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+solc = "0.8.26"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+ffi = true
+fs_permissions = [
+    { access = "read", path = "../fixtures" },
+    { access = "read-write", path = "../harness/results" },
+]
+
+# Foundry's default per-test budget is 2^30. A deployment must simulate against a
+# block limit a real chain would accept: Sepolia's is 200M. This is deliberately
+# NOT raised to the probe profile's 100B, because forge derives the gas it puts on
+# each broadcast transaction from this simulation. With a 100B block the local run
+# reports success for transactions no real block would accept, and the broadcast
+# record then shows simulated receipts (status 1) for creates that reverted.
+[profile.default.fuzz]
+runs = 512
+
+# The block-ceiling probe funds and signs for ~600 traders before it measures
+# anything, so it is kept on its own profile with a ceiling far above any real
+# chain. It passes under the default limit too, but this remains the escape hatch
+# for a probe that outgrows it. Never use this profile to deploy: forge derives
+# broadcast gas from the simulation, and a 100B block makes reverting creates look
+# successful. Deployments use FOUNDRY_PROFILE=deploy.
+[profile.gas]
+gas_limit = "100000000000"
+
+# Deployments simulate against Sepolia's real block limit.
+[profile.deploy]
+gas_limit = "200000000"
+
+# Invariant bounds are configuration, not CLI flags: this Forge version has no
+# --invariant-runs/--invariant-depth. `depth` is the number of calls per run, so
+# runs x depth is the sequence budget for each invariant.
+[profile.default.invariant]
+runs = 256
+depth = 128
+
+# CI uses a smaller budget so a pull request finishes quickly; the default above
+# is what a local full run uses.
+[profile.ci.invariant]
+runs = 64
+depth = 64
